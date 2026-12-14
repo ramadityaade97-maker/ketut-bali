@@ -1,0 +1,18 @@
+{
+  "model": "9router/groq-oss",
+  "providers": {
+    "9router": {
+      "name": "9Router",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:20128/v1"
+      },
+      "models": {
+        "groq-oss": {
+          "name": "Groq GPT-OSS 120B",
+          "modelID": "groq/openai/gpt-oss-120b"
+        }
+      }
+    }
+  }
+}
