@@ -612,9 +612,7 @@
           <div class="form-field full"><label for="special">Special Request</label><textarea id="special" name="special_request" class="textarea" placeholder="Photo stops, dietary needs, child seat, etc. (optional)" style="min-height:72px">{{ old('special_request') }}</textarea></div>
         </div>
 
-        <div class="form-actions"><button type="submit" class="btn-submit" id="submitBtn">Send Booking Request →</button><p class="form-note">Your contact details and trip notes are used only to respond to this booking request.</p>
-          <p style="text-align:center;margin-top:10px;font-size:12.5px;color:#64748B">Admin? <a href="{{ route('bookings.index') }}" style="color:#0369A1;font-weight:700;text-decoration:underline">🔒 View all bookings →</a></p>
-        </div>
+        <div class="form-actions"><button type="submit" class="btn-submit" id="submitBtn">Send Booking Request →</button><p class="form-note">Your contact details and trip notes are used only to respond to this booking request.</p></div>
       </form>
     </div>
   </div>

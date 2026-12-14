@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ReviewController;
 use App\Models\Review;
@@ -20,12 +21,16 @@ Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('adm
 Route::post('/admin/login', [AdminAuthController::class, 'login'])->middleware('throttle:10,1')->name('admin.login.attempt');
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
-Route::middleware('admin.auth')->group(function () {
-    Route::get('/admin/bookings', [BookingController::class, 'index'])->name('bookings.index');
-    Route::patch('/admin/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.updateStatus');
-    Route::delete('/admin/bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy');
+Route::middleware('admin.auth')->prefix('admin')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 
-    Route::get('/admin/reviews', [ReviewController::class, 'adminIndex'])->name('admin.reviews');
-    Route::patch('/admin/reviews/{review}/toggle', [ReviewController::class, 'toggleVisibility'])->name('admin.reviews.toggle');
-    Route::delete('/admin/reviews/{review}', [ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
+    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/bookings/create', [BookingController::class, 'create'])->name('admin.bookings.create');
+    Route::post('/bookings', [BookingController::class, 'adminStore'])->name('admin.bookings.store');
+    Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.updateStatus');
+    Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy');
+
+    Route::get('/reviews', [ReviewController::class, 'adminIndex'])->name('admin.reviews');
+    Route::patch('/reviews/{review}/toggle', [ReviewController::class, 'toggleVisibility'])->name('admin.reviews.toggle');
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
 });

@@ -16,7 +16,7 @@ class AdminAuthController extends Controller
     public function showLogin(Request $request): View|RedirectResponse
     {
         if ($request->session()->get(config('admin.inside_key', 'admin_inside')) === true) {
-            return redirect()->route('bookings.index');
+            return redirect()->route('admin.dashboard');
         }
 
         return view('admin.login');
@@ -68,7 +68,7 @@ class AdminAuthController extends Controller
 
         $intended = $request->session()->pull('admin_intended');
 
-        return redirect()->to($intended ?: route('bookings.index'));
+        return redirect()->to($intended ?: route('admin.dashboard'));
     }
 
     /**
